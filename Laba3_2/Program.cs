@@ -1,22 +1,36 @@
 ﻿try
 {
-    Console.Write("Введите k: ");
-    int k=int.Parse(Console.ReadLine());
-    double A = 1;
-    for (int j = 1; j < k; j++)
+    Console.Write("Введите количество значений x: ");
+    int n = int.Parse(Console.ReadLine()!);
+
+    for (int i = 1; i <= n; i++)
     {
-        if (j == k || Math.Pow(j, 2) == 4) continue ;
-        double s = 0;
-        for (int i = j; i <= k; i++) 
+        Console.Write($"Введите x ({i}): ");
+        double x = double.Parse(Console.ReadLine()!);
+
+        double r;
+
+        if (x > 0 && x < 3.14)
         {
-            if (i == 9) continue;
-            s += (i - 3) / (i - 7);
+            r = Math.Sin(x);
         }
-        A *= (Math.Pow(j, 2) - 4) / (j - k + 1) * s;
+        else if (x >= -3.14 && x < 0)
+        {
+            r = Math.Pow(x, 3);
+        }
+        else if (x < -2 * 3.14 || x > 2 * 3.14)
+        {
+            r = Math.Pow(x, 2);
+        }
+        else
+        {
+            r = 0;
+        }
+
+        Console.WriteLine($"При x = {x} значение r = {r}");
     }
-    Console.WriteLine($"s={A:F2}");
 }
-catch(Exception e)
+catch (Exception ex)
 {
-    Console.WriteLine(e.Message);
+    Console.WriteLine($"An error occurred: {ex.Message}");
 }
