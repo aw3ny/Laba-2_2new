@@ -2,14 +2,11 @@
 {
     Console.Write("Введите количество значений x: ");
     int n = int.Parse(Console.ReadLine()!);
-
     for (int i = 1; i <= n; i++)
     {
         Console.Write($"Введите x ({i}): ");
         double x = double.Parse(Console.ReadLine()!);
-
         double r;
-
         if (x > 0 && x < 3.14)
         {
             r = Math.Sin(x);
@@ -26,7 +23,6 @@
         {
             r = 0;
         }
-
         Console.WriteLine($"При x = {x} значение r = {r}");
     }
 }
