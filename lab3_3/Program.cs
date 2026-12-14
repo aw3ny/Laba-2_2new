@@ -9,7 +9,6 @@
     for (int i = 0; i < n; i++)
     {
         int numerator;
-
         if (i == 0)
             numerator = 1;
         else if (i == 1)
@@ -20,7 +19,6 @@
             numerator = 10;
         else
             numerator = 0;
-
         if (i == 0)
         {
             sum += 1;
@@ -29,14 +27,13 @@
         {
             factorial *= (2 * i - 1) * (2 * i);
             double term = numerator * Math.Pow(x, 2 * i) / factorial;
-
             if (i % 2 == 1)
                 sum -= term;
             else
                 sum += term;
         }
     }
-    Console.WriteLine($"Сумма ряда = {sum}");
+    Console.WriteLine($"Сумма ряда = {sum:f2}");
 }
 catch (Exception ex)
 {
