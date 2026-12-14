@@ -1,7 +1,6 @@
 ﻿train[] trains = new train[2];
 for (int i = 0; i < trains.Length; i++)
 {
-    
     Console.Write("Введите номер поезда: ");
     trains[i].number = int.Parse(Console.ReadLine())!;
     Console.Write("Введите направление: ");
